@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOSo - マイページ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+function openModal(modalId) {
+    document.getElementById(modalId).classList.remove('hidden');
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).classList.add('hidden');
+}
+
+// モーダル外をクリックした時に閉じる
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal-overlay')) {
+        event.target.classList.add('hidden');
+    }
+}
+</script>
+</head>
+<body class="bg-white min-h-screen">
+    <!-- ヘッダー -->
+    <header class="bg-gray-200 border-b border-gray-300 p-4">
+        <div class="flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-800">SOSo</h1>
+            <h2 class="text-lg text-gray-700">マイページ</h2>
+        </div>
+    </header>
+    
+    <div class="flex min-h-screen">
+        <!-- 左サイドバー -->
+        <div class="w-1/4 bg-gray-100 border-r border-gray-300 p-4">
+            <!-- ユーザーステータス -->
+            <div class="bg-gray-200 rounded-lg p-4 mb-4 border border-gray-300">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">ユーザーステータス</h3>
+                <div class="space-y-2 text-gray-700">
+                    <p><span class="font-medium">ユーザー名:</span> 田中太郎</p>
+                    <p><span class="font-medium">車の有無:</span> あり</p>
+                    <p><span class="font-medium">最大乗車人数:</span> 3人</p>
+                </div>
+                <button onclick="openModal('statusModal')" class="w-full mt-4 bg-gray-500 text-white py-2 px-4 rounded hover:bg-gray-600">
+                    ステータスの編集
+                </button>
+            </div>
+        </div>
+        
+        <!-- メインコンテンツ -->
+        <div class="flex-1 p-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">参加しているカレンダー一覧</h2>
+            
+            <!-- カレンダー一覧 -->
+            <div class="grid grid-cols-2 gap-4 mb-8">
+                <div class="bg-gray-100 rounded-lg p-4 border border-gray-300">
+                    <h3 class="text-lg font-medium text-gray-800">テニスサークル</h3>
+                </div>
+                <div class="bg-gray-100 rounded-lg p-4 border border-gray-300">
+                    <h3 class="text-lg font-medium text-gray-800">軽音楽部</h3>
+                </div>
+                <div class="bg-gray-100 rounded-lg p-4 border border-gray-300">
+                    <h3 class="text-lg font-medium text-gray-800">ゼミ</h3>
+                </div>
+                <div class="bg-gray-100 rounded-lg p-4 border border-gray-300">
+                    <h3 class="text-lg font-medium text-gray-800">バイト仲間</h3>
+                </div>
+            </div>
+            
+            <!-- 追加ボタン -->
+            <div class="fixed bottom-6 right-6">
+                <button onclick="openModal('calendarModal')" class="w-12 h-12 bg-gray-600 text-white rounded-full text-2xl hover:bg-gray-700 flex items-center justify-center">
+                    +
+                </button>
+            </div>
+        </div>
+        
+        <!-- 右サイドバー -->
+        <div class="w-1/4 bg-gray-100 border-l border-gray-300 p-4">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">配車登録済みイベント</h3>
+            
+            <!-- イベント一覧 -->
+            <div class="space-y-3">
+                <div class="bg-gray-200 rounded-lg p-3 border border-gray-300">
+                    <p class="text-sm text-gray-600">テニスサークル</p>
+                    <p class="font-medium text-gray-800">新歓コンパ</p>
+                    <p class="text-sm text-gray-600">2024/04/15</p>
+                    <p class="text-sm text-gray-600">送迎人数: 3人</p>
+                </div>
+                
+                <div class="bg-gray-200 rounded-lg p-3 border border-gray-300">
+                    <p class="text-sm text-gray-600">軽音楽部</p>
+                    <p class="font-medium text-gray-800">ライブ打ち上げ</p>
+                    <p class="text-sm text-gray-600">2024/04/20</p>
+                    <p class="text-sm text-gray-600">送迎人数: 2人</p>
+                </div>
+                
+                <div class="bg-gray-200 rounded-lg p-3 border border-gray-300">
+                    <p class="text-sm text-gray-600">ゼミ</p>
+                    <p class="font-medium text-gray-800">歓送迎会</p>
+                    <p class="text-sm text-gray-600">2024/04/25</p>
+                    <p class="text-sm text-gray-600">送迎人数: 4人</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- ユーザーステータス編集モーダル -->
+<div id="statusModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center modal-overlay">
+    <div class="bg-white rounded-lg p-6 w-96 max-w-md mx-4">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-semibold text-gray-800">ステータス編集</h3>
+            <button onclick="closeModal('statusModal')" class="text-gray-500 hover:text-gray-700 text-xl">×</button>
+        </div>
+        
+        <div class="space-y-4">
+            <!-- ユーザー名入力 -->
+            <div>
+                <label class="block text-gray-700 text-sm font-medium mb-2">ユーザー名</label>
+                <input type="text" value="田中太郎" class="w-full px-3 py-2 border border-gray-400 rounded bg-white text-gray-700">
+            </div>
+            
+            <!-- 車の有無選択 -->
+            <div>
+                <label class="block text-gray-700 text-sm font-medium mb-2">車の有無</label>
+                <div class="flex space-x-4">
+                    <label class="flex items-center">
+                        <input type="radio" name="car_status" value="yes" checked class="mr-2">
+                        <span class="text-gray-700">あり</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="radio" name="car_status" value="no" class="mr-2">
+                        <span class="text-gray-700">なし</span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- 乗車可能人数 -->
+            <div>
+                <label class="block text-gray-700 text-sm font-medium mb-2">最大乗車可能人数（運転手を除く）</label>
+                <select class="w-full px-3 py-2 border border-gray-400 rounded bg-white text-gray-700">
+                    <option>1人</option>
+                    <option>2人</option>
+                    <option selected>3人</option>
+                    <option>4人</option>
+                    <option>5人</option>
+                </select>
+            </div>
+            
+            <!-- 編集完了ボタン -->
+            <div class="pt-4">
+                <button onclick="closeModal('statusModal')" class="w-full bg-gray-600 text-white py-2 px-4 rounded hover:bg-gray-700">
+                    編集完了
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- カレンダー追加モーダル -->
+<div id="calendarModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center modal-overlay">
+    <div class="bg-white rounded-lg p-6 w-96 max-w-md mx-4">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-semibold text-gray-800">カレンダー追加</h3>
+            <button onclick="closeModal('calendarModal')" class="text-gray-500 hover:text-gray-700 text-xl">×</button>
+        </div>
+        
+        <div class="space-y-6">
+            <!-- 新規カレンダー作成 -->
+            <div>
+                <label class="block text-gray-700 text-sm font-medium mb-2">新しいカレンダーを作成</label>
+                <input type="text" placeholder="カレンダータイトル" class="w-full px-3 py-2 border border-gray-400 rounded bg-white text-gray-700 mb-3">
+                <button class="w-full bg-gray-600 text-white py-2 px-4 rounded hover:bg-gray-700">
+                    新規作成
+                </button>
+            </div>
+            
+            <!-- 区切り線 -->
+            <div class="border-t border-gray-300 pt-4">
+                <p class="text-center text-gray-500 text-sm mb-4">または</p>
+            </div>
+            
+            <!-- 既存カレンダーに参加 -->
+            <div>
+                <label class="block text-gray-700 text-sm font-medium mb-2">共有されたカレンダーに参加</label>
+                <input type="text" placeholder="カレンダーURL" class="w-full px-3 py-2 border border-gray-400 rounded bg-white text-gray-700 mb-3">
+                <button class="w-full bg-gray-500 text-white py-2 px-4 rounded hover:bg-gray-600">
+                    参加
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
